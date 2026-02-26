@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安泓信拍卖 | 专业艺术品拍卖与交易平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #c9a227;
+            --accent-light: #e8d5a3;
+            --text: #333;
+            --text-light: #666;
+            --white: #fff;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', 'Songti SC', serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--white);
+        }
+        
+        /* Header */
+        header {
+            background: var(--primary);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo-text {
+            color: var(--white);
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .logo-text span {
+            display: block;
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: normal;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(201,162,39,0.1)" stroke-width="0.5"/></svg>') repeat;
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            color: var(--white);
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+        }
+        
+        .hero .slogan {
+            font-size: 24px;
+            color: var(--accent);
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+        }
+        
+        .hero .desc {
+            color: rgba(255,255,255,0.8);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero .badge {
+            display: inline-block;
+            background: rgba(201,162,39,0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title .en {
+            color: var(--accent);
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        /* Business */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .business-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .business-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .business-card .num {
+            font-size: 48px;
+            color: var(--accent);
+            opacity: 0.3;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .business-card h3 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .business-card p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Features */
+        .features {
+            background: #f9f9f9;
+            padding: 100px 40px;
+        }
+        
+        .features-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .feature-item {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+        }
+        
+        .feature-item h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 40px;
+        }
+        
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            max-width: 600px;
+            margin: 40px auto 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .contact-item .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(201,162,39,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+                letter-spacing: 4px;
+            }
+            
+            .header-inner {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav {
+                display: flex;
+                gap: 20px;
+            }
+            
+            nav a {
+                margin-left: 0;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">安</div>
+                <div class="logo-text">
+                    安泓信拍卖
+                    <span>ANHONGXIN AUCTION</span>
+                </div>
+            </div>
+            <nav>
+                <a href="#home">首页</a>
+                <a href="#business">业务范围</a>
+                <a href="#about">关于我们</a>
+                <a href="#contact">联系我们</a>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>安泓信拍卖</h1>
+            <p class="slogan">安藏瑰宝 · 泓通四海 · 信赢八方</p>
+            <p class="desc">安泓信拍卖是一家兼具艺术拍卖、资产流通、收藏顾问与文化推广功能的综合性拍卖企业。公司以「艺术专业化、服务国际化、运作数字化」为核心发展战略。</p>
+            <span class="badge">上海市拍卖行业协会会员单位</span>
+        </div>
+    </section>
+    
+    <section id="business">
+        <div class="section-title">
+            <h2>我们的业务</h2>
+            <p class="en">Our Business</p>
+        </div>
+        
+        <div class="business-grid">
+            <div class="business-card">
+                <div class="num">01</div>
+                <h3>艺术品 / 古董</h3>
+                <p>传统优势与核心主业，涵盖中国书画、近现代艺术、油画雕塑、瓷器玉器、文房珍玩、佛教艺术等多个门类。</p>
+            </div>
+            
+            <div class="business-card">
+                <div class="num">02</div>
+                <h3>奢侈品 / 生活艺术</h3>
+                <p>关注高端生活艺术市场，致力于打造「艺术化的生活品味」。包括高级腕表、珠宝首饰、名酒佳酿、设计家具等。</p>
+            </div>
+            
+            <div class="business-card">
+                <div class="num">03</div>
+                <h3>企业资产 / 不动产</h3>
+                <p>为企业提供资产处置、股权转让、不动产拍卖等专业服务，协助企业优化资产配置，实现价值最大化。</p>
+            </div>
+            
+            <div class="business-card">
+                <div class="num">04</div>
+                <h3>数位拍卖 / 潮玩跨界</h3>
+                <p>顺应数字化趋势，探索NFT艺术、数字藏品、潮流玩具等新兴领域，为年轻藏家提供创新交易平台。</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features" id="about">
+        <div class="features-inner">
+            <div class="section-title">
+                <h2>我们的优势</h2>
+                <p class="en">Our Advantages</p>
+            </div>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>专业团队</h3>
+                    <p>结合国际视野、专业学术背景与市场实战经验的菁英团队</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <h3>国际合作</h3>
+                    <p>与多家国际拍卖行、博物馆及艺术基金会建立长期合作</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🌐</div>
+                    <h3>数字化运营</h3>
+                    <p>采用先进的数字化技术，提供安全高效的在线拍卖服务</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <h2>联系我们</h2>
+        <p class="en">Contact Us</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="icon">📍</div>
+                <span>上海市黄浦区斜土路381号3楼</span>
+            </div>
+            
+            <div class="contact-item">
+                <div class="icon">📞</div>
+                <span>400-888-8888</span>
+            </div>
+            
+            <div class="contact-item">
+                <div class="icon">✉️</div>
+                <span>info@ahxpm.com</span>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 安泓信拍卖(上海)有限公司 | 版权所有</p>
+    </footer>
+    
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26,26,46,0.95)';
+            } else {
+                header.style.background = 'var(--primary)';
+            }
+        });
+    </script>
+</body>
+</html>
